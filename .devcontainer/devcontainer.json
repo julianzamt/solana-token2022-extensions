@@ -1,0 +1,27 @@
+{
+  "name": "Solana Anchor Bootstrap",
+  "image": "zamt/solana-anchor:bootstrap",
+  "remoteUser": "developer",
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+
+  "runArgs": [
+    "--security-opt",
+    "seccomp=unconfined"
+  ],
+
+  "mounts": [
+    "source=solana-config,target=/home/developer/.config/solana,type=volume"
+  ],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml",
+        "esbenp.prettier-vscode",
+        "openai.chatgpt"
+      ]
+    }
+  }
+}
