@@ -17,6 +17,7 @@ import {
   getApproveCheckedInstruction,
 } from "@solana-program/token-2022";
 import { createLocalClient } from "./lib/create-local-client.js";
+import { getAtasForMint } from "./lib/create-token-accounts.js";
 
 const client = await createLocalClient();
 
@@ -58,17 +59,10 @@ await client.token2022.instructions
 //   })
 // ]);
 
-const [sourceToken] = await findAssociatedTokenPda({
-  mint: mint.address,
-  owner: client.payer.address,
-  tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
-});
-
-const [destinationToken] = await findAssociatedTokenPda({
-  mint: mint.address,
-  owner: recipient.address,
-  tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
-});
+const [sourceToken, destinationToken] = await getAtasForMint(
+  [client.payer.address, recipient.address],
+  mint.address,
+);
 
 await client.sendTransaction([
   await getCreateAssociatedTokenInstructionAsync({
@@ -141,7 +135,6 @@ try {
     }),
   ]);
 } catch (error) {
-  
   console.error(
     "Approved transfer also failed as expected:",
     (error as any).cause.context.logs,

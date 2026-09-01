@@ -1,7 +1,4 @@
-import {
-  generateKeyPairSigner,
-  unwrapOption,
-} from "@solana/kit";
+import { generateKeyPairSigner, unwrapOption } from "@solana/kit";
 import {
   extension,
   fetchMint,
@@ -21,6 +18,7 @@ import {
   TOKEN_2022_PROGRAM_ADDRESS,
 } from "@solana-program/token-2022";
 import { createLocalClient } from "./lib/create-local-client.js";
+import { getAtasForMint } from "./lib/create-token-accounts.js";
 
 const client = await createLocalClient();
 
@@ -101,29 +99,16 @@ await client.sendTransaction([ixsPlan]);
 //   })
 // ]);
 
-const [sourceToken] = await findAssociatedTokenPda({
-  mint: mint.address,
-  owner: client.payer.address,
-  tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
-});
-
-const [destinationAToken] = await findAssociatedTokenPda({
-  mint: mint.address,
-  owner: recipientA.address,
-  tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
-});
-
-const [destinationBToken] = await findAssociatedTokenPda({
-  mint: mint.address,
-  owner: recipientB.address,
-  tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
-});
-
-const [feeReceiverToken] = await findAssociatedTokenPda({
-  mint: mint.address,
-  owner: feeReceiver.address,
-  tokenProgram: TOKEN_2022_PROGRAM_ADDRESS,
-});
+const [sourceToken, destinationAToken, destinationBToken, feeReceiverToken] =
+  await getAtasForMint(
+    [
+      client.payer.address,
+      recipientA.address,
+      recipientB.address,
+      feeReceiver.address,
+    ],
+    mint.address,
+  );
 
 await client.sendTransaction([
   await getCreateAssociatedTokenInstructionAsync({
