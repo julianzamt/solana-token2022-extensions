@@ -10,7 +10,7 @@ import {
 } from "@solana-program/token-2022";
 import { getCreateAccountInstruction } from "@solana-program/system";
 
-export async function createMint(client: LocalClient) {
+export async function createBaseMint(client: LocalClient) {
   const mint = await generateKeyPairSigner();
 
   const plan = await client.token2022.instructions.createMint({

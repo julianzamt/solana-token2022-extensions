@@ -7,12 +7,12 @@ import {
   TOKEN_2022_PROGRAM_ADDRESS,
 } from "@solana-program/token-2022";
 import { createLocalClient } from "./lib/create-local-client.js";
-import { createMint } from "./lib/create-mint.js";
+import { createBaseMint } from "./lib/create-base-mint.js";
 
 // A Token account created through AssociatedToken uses immutable owner by default
 
 const client = await createLocalClient();
-const mint = await createMint(client);
+const mint = await createBaseMint(client);
 
 const newOwner = await generateKeyPairSigner();
 

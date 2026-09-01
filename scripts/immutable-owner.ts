@@ -12,15 +12,15 @@ import {
   TOKEN_2022_PROGRAM_ADDRESS,
 } from "@solana-program/token-2022";
 import { createLocalClient } from "./lib/create-local-client.js";
-import { createMint } from "./lib/create-mint.js";
+import { createBaseMint } from "./lib/create-base-mint.js";
 
 const client = await createLocalClient();
-const mint = await createMint(client);
+const mint = await createBaseMint(client);
 
 const tokenAccount = await generateKeyPairSigner();
 const newOwner = await generateKeyPairSigner();
 
-// *** Transaction plan doesn't work on @solana-program/token-2022@0.16.0, 
+// *** Transaction plan doesn't work on @solana-program/token-2022@0.16.0,
 // doesn't add the getInitializeImmutableOwnerInstruction ***
 
 // const plan = await client.token2022.instructions.createToken({
