@@ -18,7 +18,8 @@
     "@solana-program/token-2022": "^0.16.0",
     "@solana/kit": "^8.2.0",
     "@solana/kit-plugin-rpc": "^0.18.0",
-    "@solana/kit-plugin-signer": "^0.18.0"
+    "@solana/kit-plugin-signer": "^0.18.0",
+    "@solana/spl-token-metadata": "^0.1.6"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",
